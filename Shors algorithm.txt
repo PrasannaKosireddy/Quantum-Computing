@@ -1,0 +1,166 @@
+Shor's Algorithm
+
+The applications of this algorithm:
+1.Factoring
+2.Cryptography
+3.Finding Exponentials
+example:
+Take n=15.Find the prime factors of 15.
+Prime factors using shors algorithm 15=3*5,where n=number to factor ,a=base,r= expected period prime factors
+
+What is shors algorithm?
+-> it is a quantum algorithm used to factor large integers into their prime factors.
+your target number is 15 and asks u to find two prime numbers whose multiplication produces 15 (i.e 3*5=15)
+the prime factors are 3 and 5.
+-> for small numbers this is easy.however,when the numbers contain hundreds or thousands of digits,finding their prime factors extremely difficult for classical computers.
+-> shors algorithm uses quantum computing to solve this factorization problem efficiently.
+Real world example:
+RSA Encryption is one of the cryptographic systems whose security relys on the difficulty of factoring large numbers. 
+-> if a sufficiently powerful quantum computer runs shors algorithm ,it could factor the RSA public modules and potentially compromise the associated private key.thats why shors algorithm is important in cyber security.
+
+Why do we need Shors Algorithm?
+
+We need shors algorithm because some mathematical problems are extremely difficult of classical computers but we can solve efficiently in theory using quantum algorithms.
+-> real time example:online banking security. your bank need to protect account information,passwords,transaction details,communication b/w your bank and device.
+-> cryptographic systems such as RSA are used in some security applications.RSA works with large mathematical numbers generated using prime numbers.
+
+Diff b/w classical and quantum factorization?
+
+Classical computer				quantum computer
+- uses classical bits.				-uses qubits
+-uses classical arthemetic			-uses superposition
+-can test possible factors			-uses modular exponentation
+-uses classical factorization algorithms.	-uses quantum period finding
+
+three mathematical foundation concepts for shors algorithm:
+1.modular arthimetic: it means finding the remainder after division.
+for example: 17 mod 5 =2. 17 divided by 5 gives
+
+modular exponential:
+this means calculating powers of a numbers and finding a number after division by another number.in shors algorithm we use f(x)=a power x mod n
+
+qft(quantum fourier transform) and quantam phase estimation(pe)?
+tensor product:
+[1	[2
+2	* 3         =
+3]	4]
+
+qpe:
+it purpose is to estimate the phase assiociated with the quantum optimization.
+in shors algorithm qpe helps to extract info of about the period of modular function.
+qpe uses counting qubits,hadamard gates,controlled unitary operators,inverse qft,measurement
+qft:
+it transforms the amplitudes of a quantum state into a  frequency life representation.in simple words it helps reveal periodic info hidden in a quantum state.shors algorithm uses the inverse qft as a part of its period finding 
+important gates used in qft:
+
+h gate: Hadamard transformation
+p gate:phase rotation.
+controlled p:conditional phase rotation.
+swap:reverse 
+
+qpe estimates the phase,qft performs the quantum fourier transformation used to extract phase information.
+
+
+Complete flow chart of shors algorithm:
+      start
+	|
+	|
+input the number n=15
+	|
+	|
+select a=2
+	|
+	|
+calculate the GCD
+	|
+	|
+initialize quantum registers
+	|
+	|
+create superposition
+	|
+	|
+controlled modular exponentation
+	|
+	|
+quantum phase estimation
+	|
+	|
+apply inverse qft
+	|
+	|
+measure quantum register
+	|
+	|
+classical period recovery and verification
+	|
+	|
+calculate GCD to find factors
+	|
+	|
+       end
+
+flow chart explanation:
+step	what happens?		result
+1	Select N		15
+2	select base a		2
+3	check GCD		1
+4	initialize qubits	registers ready
+5	apply h gates		superposition
+6	modular exponentiation	periodic quantum state
+7	OPE and inverse QFT	phase information
+8	Measurement		Classical Results
+9	Classical processing	period r=4
+10	GCD calculations	factors 3 and 5
+
+
+step1: initialize quantum registers
+->create one counting qubit,4 working qubits,one classical measurement bit
+->we use 5 quantum qubits in total
+step2: Apply Hadamard gate to the counting qubit.it creates superposition
+step3: modular exponential-this is the important mathematical operation in shors algorithm.
+step4:
+phase estimation round and measurements or 1st QPE round and measurement
+step5: reset and 2nd QPE round
+step6: controlled swap operations
+step7: final hadmarad and measurement in this section
+step8:reset and Hadamard operation.
+step9: controlled u operation(applies modular multiplication condition)
+step 10: conditional phase correction.
+step 11: final Hadamard measurement.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,32 @@
+Box number           binary value            result
+box1                   00                     wrong
+box2                   01                     wrong
+box3                   10                     correct
+box4		       11		      wrong
+
+our target answer is 10.
+Answer:
+you need 2 qubits.2 qubits can represent
+
+step 1:intialize with 2 qubits|00>.
+       our quantum register initially in the state 00.
+step 2:apply Hadamard gates q0---------H------
+			    q1---------H------.this resulting the state 
+      psi=1/2(|00>+|10>+|01>+|11>)
+      
+      Ans	Prob
+      00	25%
+      01	25%
+      10	25%
+      11	25%	
+all 4 ans now have equal changes of being measured.
+we haven't found the answer at,we have only prepared all 4 possibilities in superposition.
+step 3:Apply Oracle
+Our target is 10.
+the oracle is programmed to recognize 10.it changes sign of the target state amplitude
+	before oracle:
+		1/2(|00>+|01>+|10>+|11>)
+	after oracle:
+		1/2(|00>-|01>+|10>+|11>)
+the negative sign is a phase change not a negative probability.it means the quantum phase as been flipped by 180 degrees.
+oracle alone doesnot increase the probability of correct answer.it only marks the answer through a phase change.
